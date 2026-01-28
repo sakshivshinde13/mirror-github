@@ -1,93 +1,140 @@
-# mirror-gitlab
+# Repository Mirroring from Local Machine to GitHub and GitLab
+
+
+## Introduction
+
+In this project, repository mirroring means that code written on a local machine is pushed to both GitHub and GitLab, keeping both repositories in sync. Any change made locally is reflected on both platforms. This behaves like a manual mirroring setup using multiple Git remotes.
+###### This approach is commonly used for:
+* Backup repositories
+* Multi-platform availability
+* Professional Git workflows
+### Architecture Diagram 
+
+![alt text](<WhatsApp Image 2026-01-29 at 00.28.37.jpeg>)
+
+## Tools and Platforms Used
+
+* Local Machine (Windows)
+* Git Bash
+* VS Code
+* GitHub
+* GitLab
+
+---
+
+## Step-by-Step Mirroring Workflow
+
+### Step 1 : Create Repository on GitHub
+
+1. Login to GitHub
+2. Click New Repository
+3. Enter repository name
+4. Create repository
+
+![alt text](<Screenshot 2026-01-28 221709.png>)
+![alt text](<Screenshot 2026-01-28 221842.png>)
+
+---
+
+### Step 2 : Create Repository on GitLab
+
+1. Login to GitLab
+2. Click New Project / Repository
+3. Enter repository name
+4. Create repository
+
+![alt text](<Screenshot 2026-01-28 221157.png>)
+![alt text](<Screenshot 2026-01-28 221332.png>)
+![alt text](<Screenshot 2026-01-28 221449.png>)
+
+---
+### Step 3 : Configure Repository Mirroring in GitLab (HTTPS URL)
+
+1. Open your GitLab repository
+
+2. Go to Settings → Repository
+
+3. Scoll to Mirroring repositories
+
+4. Select add new
+
+5. Paste the GitHub repository HTTPS URL
+6. Save the mirror configuration
+![alt text](<Screenshot 2026-01-28 222142.png>)
+![alt text](<Screenshot 2026-01-28 222241.png>)
+![alt text](<Screenshot 2026-01-28 222319.png>)
+### Step 4 : Create GitHub Personal Access Token
+1. Login to GitHub
+2. Go to Settings → Developer settings
+3. Open Personal access tokens
+4. Select Generate new token (Classic)
+5. Give a token name
+6. Set token expiration (limit days as required)
+7. Set token visibility as private
+8. Select all required permissions (check all boxes)
+9. Generate the token, copy it, and paste this token into the GitLab repository mirroring authentication section
+
+![alt text](<Screenshot 2026-01-28 222618.png>)
+![alt text](<Screenshot 2026-01-28 222957.png>)
+![alt text](<Screenshot 2026-01-28 223102.png>)
+![alt text](<Screenshot 2026-01-28 223142.png>)
 
 
 
-## Getting started
+### Step 5 : Clone One Repository to Local Machine
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+You can clone either GitHub or GitLab repository
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+```bash
+git clone https://gitlab.com/username/repo-name.git
+cd repo-name
+```
 
-## Add your files
+![alt text](<Screenshot 2026-01-28 223317.png>)
+* Right-click inside the folder, click Show more options, then select Open Git Bash here to open Git Bash in this directory
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+![alt text](<Screenshot 2026-01-28 223719.png>)
+![alt text](<Screenshot 2026-01-28 224009.png>)
+
+
+---
+
+### Step 6 : Open Project in VS Code
+
+```bash
+code . ; exit
+```
+
+![alt text](<Screenshot 2026-01-28 224126.png>)
+
+---
+
+### Step 7 : Create or Modify Files Locally
+Examples:
+* index.html
+* README.md
+
+##### Stage and Commit Changes
+git status
+git add .
+git commit -m "Commit for mirroring to GitHub and GitLab"
+
+### Step 8 : Push File into Gitlab and Github 
+
+```bash
+git push -u origin main
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/shindesaksha0/mirror-gitlab.git
-git branch -M main
-git push -uf origin main
-```
+![alt text](<Screenshot 2026-01-28 224445.png>)
 
-## Integrate with your tools
+![alt text](<Screenshot 2026-01-28 224607.png>)
+![alt text](<Screenshot 2026-01-28 224629.png>)
 
-* [Set up project integrations](https://gitlab.com/shindesaksha0/mirror-gitlab/-/settings/integrations)
 
-## Collaborate with your team
+---
+## Summary
+This project demonstrates repository mirroring by pushing code from a local machine to both GitHub and GitLab. A single project is maintained locally using Git and VS Code, while both remote repositories stay synchronized through GitLab mirroring and multiple Git remotes.
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+The workflow includes creating repositories on GitHub and GitLab, configuring GitLab repository mirroring using the GitHub HTTPS URL, generating a GitHub personal access token for authentication, and pushing committed code from the local machine to both platforms.
 
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+This setup ensures code consistency across platforms, provides repository backup, and reflects a real-world Git and DevOps workflow used in professional environments.
